@@ -1,0 +1,29 @@
+
+/* style.css - custom for vegefoods_admin */
+:root{
+  --sidebar-width: 230px;
+  --sidebar-collapsed: 0px;
+}
+
+#wrapper{min-height:100vh;}
+#sidebar{
+  width:var(--sidebar-width);
+  min-width:var(--sidebar-width);
+  transition:width .25s ease;
+}
+#sidebar.collapsed{width:var(--sidebar-collapsed); min-width:var(--sidebar-collapsed); overflow:hidden;}
+#sidebar .list-group-item{background:transparent;}
+#sidebar .list-group-item:hover{background:rgba(255,255,255,0.03);}
+
+#page-content-wrapper{transition:margin-left .25s ease; padding:0;}
+#page-content-wrapper.expanded{margin-left:var(--sidebar-collapsed);}
+
+/* small screens: collapse by default */
+@media (max-width: 767px){
+  #sidebar{position:fixed; z-index:1030; height:100vh; left:0; top:0; transform:translateX(-100%); transition:transform .25s ease, width .25s ease;}
+  #sidebar:not(.collapsed){transform:translateX(0);}
+  #page-content-wrapper{margin-left:0;}
+}
+
+/* make nested links look neat */
+.list-group-item.ps-5{padding-left:2.5rem!important;}
